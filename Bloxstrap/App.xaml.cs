@@ -15,19 +15,19 @@ namespace Bloxstrap
     {
         // TODO: move the rest of these to StaticContent.cs at some point
 #if QA_BUILD
-        public const string ProjectName = "Corestrap-QA";
+        public const string ProjectName = "Kitestrap-QA";
 #else
-        public const string ProjectName = "Corestrap";
+        public const string ProjectName = "Kitestrap";
 #endif
-        public const string ProjectOwner = "Selvoxel Software";
-        public const string ProjectRepository = "selvoxel/corestrap";
+        public const string ProjectOwner = "ZToast32";
+        public const string ProjectRepository = "ZToast32/Kitestrap";
 
         public const string RobloxPlayerAppName = "RobloxPlayerBeta";
         public const string RobloxStudioAppName = "RobloxStudioBeta";
 
         // simple shorthand for extremely frequently used and long string - this goes under HKCU
         // old subkey name is kept for compatibility purposes
-        public const string UninstallKey = $@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Bloxstrap";
+        public const string UninstallKey = $@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Kitestrap";
 
         public static LaunchSettings LaunchSettings { get; private set; } = null!;
 
@@ -186,38 +186,10 @@ namespace Bloxstrap
             return null;
         }
 
-        public static async void SendStat(string key, string value)
-        {
-            if (!Settings.Prop.EnableAnalytics)
-                return;
+        // Kitestrap has no analytics server, so nothing is sent
+        public static void SendStat(string key, string value) { }
 
-            try
-            {
-                await HttpClient.GetAsync($"https://{WebUrl}/metrics/post?key={key}&value={value}");
-            }
-            catch (Exception ex)
-            {
-                Logger.WriteException("App::SendStat", ex);
-            }
-        }
-
-        public static async void SendLog()
-        {
-            if (!Settings.Prop.EnableAnalytics || !CanSendLogs())
-                return;
-
-            try
-            {
-                await HttpClient.PostAsync(
-                    $"https://{WebUrl}/metrics/post-exception", 
-                    new StringContent(Logger.AsDocument)
-                );
-            }
-            catch (Exception ex)
-            {
-                Logger.WriteException("App::SendLog", ex);
-            }
-        }
+        public static void SendLog() { }
 
         public static void AssertWindowsOSVersion()
         {
@@ -357,13 +329,6 @@ namespace Bloxstrap
 
                 Logger.WriteLine(LOG_IDENT, "Entering main logic");
                 
-                // v2.12.0 --- this is immensely dumb and i'm sorry
-                // the auto updater will expect the old version to already be present at the path
-                // but the old version is at Bloxstrap.exe and the new version will look for Corestrap.exe
-                // so we need to trick it by coping the old version over
-                if (File.Exists(Paths.ApplicationOld) && !File.Exists(Paths.Application))
-                    File.Copy(Paths.ApplicationOld, Paths.Application);
-
                 // ensure executable is in the install directory
                 if (Paths.Process != Paths.Application && !File.Exists(Paths.Application))
                 {

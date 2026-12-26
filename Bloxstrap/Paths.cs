@@ -42,7 +42,7 @@
             CustomThemes = Path.Combine(Base, "CustomThemes");
 
             Application = Path.Combine(Base, $"{App.ProjectName}.exe");
-            ApplicationOld = Path.Combine(Base, $"Bloxstrap.exe");
+            
         }
     }
 }

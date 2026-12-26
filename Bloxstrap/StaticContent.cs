@@ -11,11 +11,11 @@ namespace Bloxstrap
         public const string WebsiteBase = "https://corestrap.app";
         // public const string WebsiteBase = "http://localhost:4321";
 
-        public const string RobloxGroupURL = "https://www.roblox.com/communities/32380007/Corestrap";
+        public const string RobloxGroupURL = "https://github.com/ZToast32/Kitestrap";
 
-        public const string DiscordURL = "https://discord.gg/nKjV3mGq6R";
+        public const string DiscordURL = "https://github.com/ZToast32/Kitestrap/issues";
 
-        public const string DownloadURL = WebsiteBase;
+        public const string DownloadURL = "https://github.com/ZToast32/Kitestrap/releases";
 
         public const string HelpURL = $"{WebsiteBase}/wiki/help/";
 

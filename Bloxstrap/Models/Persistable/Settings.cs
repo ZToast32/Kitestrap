@@ -17,12 +17,12 @@ namespace Bloxstrap.Models.Persistable
         public string Locale { get; set; } = "nil";
         public bool UseFastFlagManager { get; set; } = true;
         public bool WPFSoftwareRender { get; set; } = false;
-        public bool EnableAnalytics { get; set; } = true;
+        public bool EnableAnalytics { get; set; } = false;
         public bool BackgroundUpdatesEnabled { get; set; } = false;
         public bool DebugDisableVersionPackageCleanup { get; set; } = false;
         public string? SelectedCustomTheme { get; set; } = null;
         public WebEnvironment WebEnvironment { get; set; } = WebEnvironment.Production;
-        public bool ShowNewsfeed { get; set; } = true;
+        public bool ShowNewsfeed { get; set; } = false;
 
         // integration configuration
         public bool EnableActivityTracking { get; set; } = true;
